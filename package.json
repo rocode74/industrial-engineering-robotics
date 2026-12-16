@@ -1,0 +1,21 @@
+{
+  "name": "industrial-engineering-robotics",
+  "version": "1.0.0",
+  "description": "learning basic concepts for industrial engineering",
+  "license": "ISC",
+  "author": "rocode74A",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx index.ts",
+    "test": "NODE_OPTIONS='--experimental-vm-modules' jest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "tsx": "^4.23.16"
+  }
+}
