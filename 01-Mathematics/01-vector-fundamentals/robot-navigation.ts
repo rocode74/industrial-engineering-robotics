@@ -16,7 +16,7 @@ the remaining distance is smaller than the distance it can travel in one time st
 > Returns robots displacement
 
 */
-function moveTowards(
+export function moveTowards(
   current: Vector3,
   target: Vector3,
   speed: number,
