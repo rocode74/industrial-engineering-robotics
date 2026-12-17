@@ -4,7 +4,7 @@ export interface Vector3 {
   y: number;
   z: number;
 }
-const EPSILON = 1e-6; // lets make it 10^(-6) precison 
+const EPSILON = 1e-8; // lets make it 10^(-8) precison 
 function magnitude(v: Vector3): number {
   return Math.hypot(v.x, v.y, v.z);
 }
@@ -39,8 +39,6 @@ function normalize(v: Vector3): Vector3 {
   // epsilon since js can return 0.00001 !== 0 -> 0 comparison issue truthy issue 
   if(magV < EPSILON) return {x: 0, y: 0, z: 0}; // so that the algo does not crash 
   
-  // why this -- because floating point division way slower that multiplication 
-  // so replacing three slow div with 1 slow div and 3 fast multiplication
   const invMag = 1/magV;
 
   return {

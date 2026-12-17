@@ -1,4 +1,4 @@
-import { magnitude, normalize, scale, subtract, type Vector3 } from "./vector.js";
+import { add, magnitude, normalize, scale, subtract, type Vector3 } from "./vector.js";
 
 const currentPosition = { x: 2, y: 3, z: 0 };
 const targetPosition = { x: 10, y: 9, z: 0 };
@@ -13,7 +13,7 @@ Problem Constraints:
 the remaining distance is smaller than the distance it can travel in one time step.
 => This is our first small building block for an autonomous mobile robot simulation.
 
-> Return robot new position
+> Returns robots displacement
 
 */
 function moveTowards(
@@ -29,20 +29,22 @@ function moveTowards(
   // now I need the magnitude of displacement so that I can find the velocity
   // const distance = magnitude(displacement);
   const distance = magnitude(displacement)
-  const maxJump = speed * deltaTime; // step it takes each deltaTime
+  const distInDeltaTime = speed * deltaTime; // step it takes each deltaTime
 
-  // **prevents overshoot**
-  if(distance <= maxJump || distance === 0){
-    target;
+  // **prevents overshoot** -> the distance that bot can move in deltaTime is already greater than the needed target dist
+  if(distance <= distInDeltaTime){
+    return target;
   }
+
+  // otherwise move the bot now 
   
-  // now the velocity from speed
+  // get the direction vector
   const direction = normalize(displacement);
 
-  // disp = velocity * time
-  const finalPos = scale(direction, maxJump);
-
-  return finalPos;
+  // the displacement is
+  const disp = scale(direction, distInDeltaTime);
+  // add to the current position to get the final position
+  return add(currentPosition, disp);
 }
 
 console.log('final position:', moveTowards(currentPosition, targetPosition, speed, deltaTime))
